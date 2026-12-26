@@ -1,0 +1,15 @@
+{%- case include.name -%}
+{%- when "phone" -%}{%- assign path = "M6 3h4l2 5-2.500 1.500a12 12 0 0 0 5 5L16 12l5 2v4a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z" -%}
+{%- when "mail" -%}{%- assign path = "M3 6h18v12H3zM3 7l9 7 9-7" -%}
+{%- when "camera" -%}{%- assign path = "M3 8h4l2-3h6l2 3h4v11H3zM12 10a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7z" -%}
+{%- when "music" -%}{%- assign path = "M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z" -%}
+{%- when "maps" -%}{%- assign path = "M12 21s7-6.500 7-12a7 7 0 0 0-14 0c0 5.500 7 12 7 12zM12 6.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5z" -%}
+{%- when "notes" -%}{%- assign path = "M6 3h12v18H6zM9 8h6M9 12h6M9 16h3" -%}
+{%- when "messages" -%}{%- assign path = "M4 5h16v11H10l-5 4v-4H4z" -%}
+{%- when "health" -%}{%- assign path = "M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z" -%}
+{%- when "books" -%}{%- assign path = "M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14" -%}
+{%- when "weather" -%}{%- assign path = "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500L19 19M19 5l-1.500 1.500M6.500 17.500L5 19" -%}
+{%- when "browser" -%}{%- assign path = "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.500 8.500l-2 5-5 2 2-5z" -%}
+{%- when "settings" -%}{%- assign path = "M4 7h10M18 7h2M4 17h2M10 17h10M16 5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM8 15a2 2 0 1 0 0 4 2 2 0 0 0 0-4z" -%}
+{%- endcase -%}
+<div class="app-icon app-icon--{{ include.color }}" style="--column: {{ include.column }}; --row: {{ include.row }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ path }}"/></svg>{% unless include.dock %}<span>{{ include.name | capitalize }}</span>{% endunless %}</div>

@@ -1,0 +1,43 @@
+{%- comment -%}
+One widget, drawn from the app's layouts. All lengths are app points times --u (see landing.css).
+layout, style, size: names from the app. title, value, text, goal, class: optional.
+{%- endcomment -%}
+{%- assign size = include.size | default: "small" -%}
+<div class="widget widget--{{ size }} style-{{ include.style }} layout-{{ include.layout }} {{ include.class }}">
+{%- case include.layout -%}
+{%- when "number" -%}
+  <span class="w-title">{{ include.title }}</span><span class="w-value">{{ include.value }}</span><span class="w-unit">days to go</span>
+{%- when "centered" -%}
+  <span class="w-value">{{ include.value }}</span><span class="w-unit">days to go</span><span class="w-name">{{ include.title }}</span>
+{%- when "progress" -%}
+  <span class="w-title">{{ include.title }}</span><span class="w-percent">50%</span><span class="w-bar"></span>
+{%- when "details" -%}
+  <span class="w-column"><span class="w-title">{{ include.title }}</span><span class="w-value">{{ include.value }}</span><span class="w-unit">days to go</span></span>
+  <span class="w-column w-column--end"><span class="w-line"></span><span class="w-small">Mon, Jun 21</span><span class="w-small w-dim">Window seat</span></span>
+{%- when "month" -%}
+  {%- if include.goal -%}
+  <span class="w-row"><span class="w-title">{{ include.title }}</span><span class="w-small w-dim">Mon, Jun 21</span></span>
+  <span class="w-row w-row--start"><span class="w-value">{{ include.value }}</span><span class="w-unit">days to go</span></span>
+  {%- else -%}<span class="w-accent">June</span>{%- endif -%}
+  {% include landing/month.html goal=include.goal %}
+{%- when "digital" -%}
+  <span class="w-accent">Wed, Jun 9</span><span class="w-time">9:41</span>
+{%- when "world" -%}
+  <span class="w-row"><span class="w-city">London</span><span class="w-zone">9:41</span></span><span class="w-line"></span><span class="w-row"><span class="w-city">New York</span><span class="w-zone">4:41</span></span>
+{%- when "day" -%}
+  <span class="w-accent w-accent--large">Wednesday</span><span class="w-day">9</span><span class="w-unit">June</span>
+{%- when "analog" -%}
+  <svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+  {%- for tick in (0..11) -%}{%- assign turn = tick | times: 30 -%}{%- assign quarter = tick | modulo: 3 -%}
+  <rect x="49" y="1.5" width="2" height="7" rx="1" transform="rotate({{ turn }} 50 50)"{% unless quarter == 0 %} opacity=".4"{% endunless %}/>
+  {%- endfor -%}
+  <rect x="47.25" y="24" width="5.5" height="26" rx="2.75" transform="rotate(290.5 50 50)"/><rect x="48.25" y="11" width="3.5" height="39" rx="1.75" transform="rotate(246 50 50)"/><circle cx="50" cy="50" r="4" fill="var(--w-accent)"/></svg>
+{%- when "photo" -%}
+  <svg class="w-photo" viewBox="0 0 200 200" aria-hidden="true"><path fill="#FF8D28" d="M0 0h200v200H0z"/><circle cx="128" cy="84" r="58" fill="#FFB650"/><circle cx="128" cy="84" r="30" fill="#FFE27A"/><path d="M0 124L52 88l44 34 34-22 70 40v60H0z" fill="#B3261E"/><path d="M0 150q60-24 112-2t88-4v56H0z" fill="#5B2A86"/></svg>
+  {%- if include.title %}<span class="w-caption">{{ include.title }}</span>{% endif -%}
+{%- when "note" -%}
+  <span class="w-note">{{ include.text }}</span>
+{%- when "text" -%}
+  <span class="w-text">{{ include.text }}</span>
+{%- endcase -%}
+</div>

@@ -1,0 +1,19 @@
+{%- comment -%}
+The app's panel for a text part. landing.js connects it to the text of the nearest [data-editor].
+id: unique. title: the part's name. open: "font" opens the fonts. size: start size in percent. color: start color.
+{%- endcomment -%}
+{%- assign fonts = "System,Rounded,Serif,Monospaced,Cyberpunk,Roundhand,Chalkduster,Chalkboard,Typewriter,Copperplate" | split: "," -%}
+{%- assign colors = site.data.colors.solid -%}
+<div class="panel text-panel" data-panel="text" role="group" aria-label="{{ include.title }}">
+  <div class="panel-head"><h2>{{ include.title }}</h2><button type="button" class="panel-reset" data-reset hidden>Reset</button></div>
+  <button type="button" class="panel-row" aria-expanded="{% if include.open == 'font' %}true{% else %}false{% endif %}" aria-controls="{{ include.id }}-font"><span>Font</span><output data-value="font">Rounded</output></button>
+  <div class="panel-body font-grid" id="{{ include.id }}-font"{% unless include.open == 'font' %} hidden{% endunless %}>
+    {% for font in fonts %}<button type="button" class="font-{{ font | downcase }}" data-font="{{ font }}" aria-label="{{ font }}" title="{{ font }}" aria-pressed="{% if font == 'Rounded' %}true{% else %}false{% endif %}">A</button>{% endfor %}
+  </div>
+  <button type="button" class="panel-row" aria-expanded="false" aria-controls="{{ include.id }}-size"><span>Size</span><output data-value="size">{{ include.size }}%</output></button>
+  <div class="panel-body" id="{{ include.id }}-size" hidden><input type="range" min="50" max="{{ include.max }}" step="5" value="{{ include.size }}" data-size aria-label="Size, percent"></div>
+  <button type="button" class="panel-row" aria-expanded="false" aria-controls="{{ include.id }}-color"><span>Color</span><i class="dot" data-value="color" style="--dot: {{ include.color }}"></i></button>
+  <div class="panel-body dots" id="{{ include.id }}-color" hidden>
+    {% for color in colors %}<button type="button" class="dot" data-color="{{ color.value }}" style="--dot: {{ color.value }}" aria-label="{{ color.name }}" aria-pressed="{% if color.value == include.color %}true{% else %}false{% endif %}"></button>{% endfor %}
+  </div>
+</div>

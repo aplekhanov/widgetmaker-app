@@ -1,67 +1,142 @@
+{%- assign app = "Custom Widget" -%}
+{%- assign store = site.appstore_link -%}
+{%- unless store -%}{%- capture store -%}https://apps.apple.com/app/id{{ site.ios_app_id }}{%- endcapture -%}{%- endunless -%}
 <!DOCTYPE html>
-<html lang="en-us">
-
-{% include head.html %}
-
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{ app }}: make widgets for your iPhone Home Screen</title>
+  <meta name="description" content="Tap any part of a widget to change its words, font, size or color. Countdown, clock, date, photo, text and blank widgets for your iPhone Home Screen.">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{ app }}">
+  <meta property="og:description" content="Make widgets for your iPhone Home Screen. Tap any part to change it.">
+  {% if site.url %}<meta property="og:image" content="{{ '/assets/social.png' | absolute_url }}">{% endif %}
+  {% if site.enable_smart_app_banner %}<meta name="apple-itunes-app" content="app-id={{ site.ios_app_id }}">{% endif %}
+  <link rel="icon" href="assets/custom-widget-icon.png">
+  <link rel="preload" href="assets/fonts/sn-pro.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/landing.css">
+  <script src="assets/landing.js" defer></script>
+</head>
 <body>
-    <div class="imageWrapper">
-            <div class="headerBackground">
-                <div class="container">
-                    {% include header.html %}
-                    <div class="iphonePreview">
+<header class="site-header">
+  <a class="logo" href="#top"><img src="assets/custom-widget-icon.png" alt="" width="44" height="44">{{ app }}</a>
+  <nav><a href="#editor">Editor</a><a href="#kinds">Widgets</a><a href="#moloko">Moloko</a></nav>
+  <a class="cta cta--small" href="{{ store }}">Get<span> {{ app }}</span></a>
+</header>
 
-                        <svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 0 0" style="position: absolute;">
-                            <clipPath id="screenMask" clipPathUnits="objectBoundingBox" transform="scale(0.00257, 0.00119)">
-                                <path d="M6490.24,1234.36H6216.28c-2.57,0-10.55-.07-12.07-0.07a87.524,87.524,0,0,1-12-1.03,40.051,40.051,0,0,1-11.4-3.79,38.315,38.315,0,0,1-16.82-16.84,39.948,39.948,0,0,1-3.78-11.42,72.257,72.257,0,0,1-1.04-12.02c-0.06-1.83-.06-5.56-0.06-5.56V452.125h0s0.06-11.391.06-12.086a87.9,87.9,0,0,1,1.04-12.025,39.843,39.843,0,0,1,3.78-11.413,38.283,38.283,0,0,1,16.82-16.847,39.762,39.762,0,0,1,11.4-3.785,71.909,71.909,0,0,1,12-1.037c16.99-.567,36.32-0.061,34.51-0.061,5.02,0,6.5,3.439,6.63,6.962a35.611,35.611,0,0,0,1.2,8.156,21.326,21.326,0,0,0,19.18,15.592c2.28,0.192,6.78.355,6.78,0.355H6433.7s4.5-.059,6.79-0.251a21.348,21.348,0,0,0,19.18-15.591,35.582,35.582,0,0,0,1.19-8.154c0.13-3.523,1.61-6.962,6.64-6.962-1.81,0,17.52-.5,34.5.061a71.923,71.923,0,0,1,12.01,1.038,39.832,39.832,0,0,1,11.4,3.784,38.283,38.283,0,0,1,16.82,16.844,40.153,40.153,0,0,1,3.78,11.413,87.844,87.844,0,0,1,1.03,12.023c0,0.695.06,12.084,0.06,12.084h0V1183.64s0,3.72-.06,5.55a72.366,72.366,0,0,1-1.03,12.03,40.2,40.2,0,0,1-3.78,11.41,38.315,38.315,0,0,1-16.82,16.84,40.155,40.155,0,0,1-11.4,3.79,87.669,87.669,0,0,1-12.01,1.03c-1.52,0-9.5.07-12.07,0.07" transform="translate(-6159.12 -394.656)"/>
-                            </clipPath>
-                        </svg>
+<main id="top">
+<section class="hero" data-editor data-selected="text">
+  <div class="hero-block">
+    <button type="button" class="hero-background" data-select="background" aria-label="Edit the background"></button>
+    <h1 class="headline" data-text contenteditable="true" spellcheck="false" autocapitalize="sentences" title="Type to change the headline">This
+headline is
+a widget.</h1>
+  </div>
+  <div class="hero-panels">
+    {% include landing/text-panel.html id="hero" title="Text" open="font" size=125 max=140 color="#1C1C1E" %}
+    <div class="panel background-panel" data-panel="background" role="group" aria-label="Background" hidden>
+      <div class="panel-head"><h2>Background</h2><button type="button" class="panel-reset" data-reset hidden>Reset</button></div>
+      {% include landing/background-dots.html current="#FFCC00" %}
+      <button type="button" class="panel-link" data-select="text">Back to Text</button>
+    </div>
+  </div>
+  <div class="hero-copy">
+    <p>{{ app }} makes widgets for your iPhone Home Screen. Tap any part of one to change its words, font, size or color.</p>
+    <a class="cta" href="{{ store }}">Get {{ app }}</a>
+  </div>
+  <div class="hero-phone">{% include landing/phone.html app=app %}</div>
+</section>
 
-                        <div class="videoContainer hidden">
-                            <video class="screenvideo" autoplay="autoplay" controls="controls">
-                            </video>
-                        </div>  
-                        
-                        <img class="iphoneScreen hidden" src="" alt="">
-
-                        {% include screencontent.html %}
-
-                    </div>
-                    <div class="appInfo">
-                        <div class="appIconShadow">
-                            <svg width="0" height="0">
-                                <defs>
-                                    <clipPath id="shape120">
-                                        <path id="shape" class="cls-1" d="M6821,495.533v-4.281c0-1.2-.04-2.4-0.04-3.642a57.7,57.7,0,0,0-.68-7.882,26.144,26.144,0,0,0-2.48-7.483,25.115,25.115,0,0,0-11.04-11.044,26.118,26.118,0,0,0-7.49-2.481,47.28,47.28,0,0,0-7.88-.68c-1.2-.04-2.4-0.04-3.64-0.04h-53.5c-1.2,0-2.4.04-3.64,0.04a57.813,57.813,0,0,0-7.88.68,26.323,26.323,0,0,0-7.49,2.481,25.115,25.115,0,0,0-11.04,11.044,26.144,26.144,0,0,0-2.48,7.483,47.313,47.313,0,0,0-.68,7.882c-0.04,1.2-.04,2.4-0.04,3.642v53.5c0,1.2.04,2.4,0.04,3.641a57.7,57.7,0,0,0,.68,7.883,26.137,26.137,0,0,0,2.48,7.482,25.115,25.115,0,0,0,11.04,11.044,26.261,26.261,0,0,0,7.49,2.481,47.28,47.28,0,0,0,7.88.68c1.2,0.04,2.4.04,3.64,0.04h53.5c1.2,0,2.4-.04,3.64-0.04a57.654,57.654,0,0,0,7.88-.68,26.057,26.057,0,0,0,7.49-2.481,25.115,25.115,0,0,0,11.04-11.044,26.137,26.137,0,0,0,2.48-7.482,47.316,47.316,0,0,0,.68-7.883c0.04-1.2.04-2.4,0.04-3.641V495.533h0Z" transform="translate(-6701 -458)" filter="url(#f1)"/>
-                                    </clipPath>
-                                </defs>
-                            </svg>
-                            <img class="appIconLarge" src="{{ site.app_icon }}">
-                        </div>
-                        <div class="appNamePriceContainer">
-                            <h1 class="appName">
-                                {{ site.app_name }}
-                            </h1>
-                            <h2 class="appPrice">
-                                {{ site.app_price }}
-                            </h2>
-                        </div>
-                        <div class="appDescriptionContainer">
-                            <p class ="appDescription">
-                                {{ site.app_description }}
-                            </p>
-                        </div>
-                        <div class="downloadButtonsContainer">
-                            {% if site.playstore_link %}
-                                <a class="playStoreLink" href="{{site.playstore_link}}"><img class="playStore" src="assets/playstore.png"></a>
-                            {% endif %}
-                            <a class="appStoreLink" href="{{site.appstore_link}}"><img class="appStore" src="assets/appstore.png"></a>
-                        </div>
-                    </div>
-                    {% include features.html %}
-                    {% include footer.html %}
-                    {% include appstoreimages.html %}
-                </div>
+<section class="section" id="editor">
+  <div class="section-head">
+    <h2>Tap a part. <br>Get its tool.</h2>
+    <p>No long settings screen. The editor opens only what the part you touched needs.</p>
+  </div>
+  <div class="steps">
+    <div class="step" data-editor>
+      <div class="step-demo">
+        <div class="widget widget--small style-midnight layout-number"><span class="w-title is-selected" data-text data-single-line contenteditable="true" spellcheck="false" role="textbox" aria-label="Title of the widget">Lisbon</span><span class="w-value">12</span><span class="w-unit">days to go</span></div>
+        {% include landing/text-panel.html id="title" title="Title" size=100 max=200 color="#FFFFFF" %}
+      </div>
+      <div class="step-copy"><h3>Type on the title</h3><p>The words change on the widget itself.</p></div>
+    </div>
+    <div class="step" data-days>
+      <div class="step-demo">
+        <div class="widget widget--small style-midnight layout-number"><span class="w-title">Lisbon</span><span class="w-value is-selected" data-days-number>12</span><span class="w-unit" data-days-unit>days to go</span></div>
+        <div class="panel" role="group" aria-label="Number">
+          <div class="panel-head"><h2>Number</h2></div>
+          <div class="panel-row panel-row--plain"><span>Count To</span><output class="pill" data-days-date>Jun 21, 2027</output></div>
+          <div class="ruler" data-ruler>
+            <div class="ruler-days">
+              {%- for index in (0..90) -%}{%- assign day = index | plus: 1 -%}{%- assign name = "Jun" -%}
+              {%- if index > 60 -%}{%- assign day = index | minus: 60 -%}{%- assign name = "Aug" -%}{%- elsif index > 29 -%}{%- assign day = index | minus: 29 -%}{%- assign name = "Jul" -%}{%- endif -%}
+              {%- assign weekday = index | modulo: 7 -%}
+              <i{% if day == 1 %} class="is-month"{% elsif weekday == 5 %} class="is-sunday"{% endif %}>{% if day == 1 %}{{ name }}{% elsif weekday == 5 and day > 2 and day < 30 %}{{ day }}{% endif %}</i>
+              {%- endfor -%}
             </div>
+            <input type="range" min="1" max="60" value="12" aria-label="Days to go">
+          </div>
+          <div class="panel-row panel-row--plain"><span>Counting</span><span class="panel-value">Days</span></div>
         </div>
+      </div>
+      <div class="step-copy"><h3>Slide to the day</h3><p>Drag the ruler. The number follows.</p></div>
+    </div>
+    <div class="step" data-drop>
+      <div class="step-demo">
+        <div class="widget widget--small style-tangerine layout-number is-selected" data-drop-part="background"><span class="w-title" data-drop-part="text">Lisbon</span><span class="w-value" data-drop-part="text">12</span><span class="w-unit" data-drop-part="text">days to go</span></div>
+        <div class="panel" role="group" aria-label="Background">
+          <div class="panel-head"><h2>Background</h2></div>
+          {% include landing/background-dots.html current="" %}
+          <p class="panel-note">Drag a color onto any part of the widget.</p>
+        </div>
+      </div>
+      <div class="step-copy"><h3>Drop a color</h3><p>Onto the background, or onto any other part.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--gray sizes">
+  <div class="sizes-copy">
+    <h2>One widget. <br>Three sizes.</h2>
+    <p>Choose the size on the Home Screen, and change it there on iOS 18 or later. The widget keeps its content.</p>
+  </div>
+  {% include landing/widget.html layout="number" style="forest" title="Lisbon" value="12" %}
+  {% include landing/widget.html layout="details" style="forest" size="medium" title="Lisbon" value="12" %}
+  {% include landing/widget.html layout="month" style="forest" size="large" title="Lisbon" value="12" goal=21 %}
+</section>
+
+<section class="section" id="kinds">
+  <div class="section-head">
+    <h2>Start close. <br>Finish yours.</h2>
+    <p>Six kinds of widget, each with ready looks. Pick one that is close to what you want.</p>
+  </div>
+  <div class="kinds">
+    <div class="kind">{% include landing/widget.html layout="centered" style="paper" title="Birthday" value="24" %}{% include landing/widget.html layout="progress" style="tangerine" title="Launch" %}<h3>Countdown</h3></div>
+    <div class="kind">{% include landing/widget.html layout="digital" style="dusk" %}{% include landing/widget.html layout="world" style="forest" %}<h3>Clock</h3></div>
+    <div class="kind">{% include landing/widget.html layout="month" style="graphite" %}{% include landing/widget.html layout="day" style="sunset" %}<h3>Date</h3></div>
+    <div class="kind">{% include landing/widget.html layout="photo" style="graphite" %}{% include landing/widget.html layout="photo" style="postcard" title="Summer" %}<h3>Photo</h3></div>
+    <div class="kind">{% include landing/widget.html layout="note" style="note" text="Water the plants" %}{% include landing/widget.html layout="text" style="sunset" text="Make it yours." %}<h3>Text</h3></div>
+    <div class="kind">{% include landing/widget.html layout="blank" style="tangerine" %}{% include landing/widget.html layout="blank" style="dusk" %}<h3>Blank</h3></div>
+  </div>
+</section>
+
+<section class="section end" id="moloko">
+  <div class="end-block">
+    <div class="end-main"><h2>Now change <br>this one.</h2><a class="cta cta--large" href="{{ store }}">Get {{ app }}</a></div>
+    <div class="end-moloko">
+      <div class="end-icons"><img src="assets/custom-widget-icon.png" alt="{{ app }} icon" width="132" height="132"><img src="assets/moloko-icon.png" alt="Moloko icon" width="132" height="132"></div>
+      <h3>Icons to match? That is Moloko.</h3>
+      <p>Both apps use the same colors, so your icons and widgets look like one set.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <span>{{ app }} for iPhone. Requires iOS 17 or later.</span>
+  <span><a href="privacypolicy/">Privacy</a><a href="mailto:{{ site.email_address }}">Contact</a></span>
+</footer>
 </body>
 </html>
