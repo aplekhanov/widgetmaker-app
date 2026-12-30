@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Custom Widget: make widgets for your iPhone Home Screen</title>
+  <meta name="description" content="Tap any part of a widget to change its words, font, size or color. Countdown, clock, date, photo, text and blank widgets for your iPhone Home Screen.">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Custom Widget">
+  <meta property="og:description" content="Make widgets for your iPhone Home Screen. Tap any part to change it.">
+  <meta property="og:url" content="https://widgetmaker.aplekhanov.com/">
+  <meta property="og:image" content="https://widgetmaker.aplekhanov.com/assets/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://widgetmaker.aplekhanov.com/">
+  <meta name="apple-itunes-app" content="app-id=1553737228">
+  <link rel="icon" href="assets/custom-widget-icon.png">
+  <link rel="preload" href="assets/fonts/sn-pro.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/landing.css">
+  <script src="assets/landing.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="logo" href="#top"><img src="assets/custom-widget-icon.png" alt="" width="44" height="44">Custom Widget</a>
+  <nav><a href="#editor">Editor</a><a href="#kinds">Widgets</a><a href="#moloko">moloko</a></nav>
+  <a class="cta cta--small" href="https://apps.apple.com/app/id1553737228">Get<span> Custom Widget</span></a>
+</header>
+
+<main id="top">
+<section class="hero" data-editor data-selected="text">
+  <div class="hero-block">
+    <button type="button" class="hero-background" data-select="background" aria-label="Edit the background"></button>
+    <h1 class="headline" data-text contenteditable="true" spellcheck="false" autocapitalize="sentences" title="Type to change the headline">This
+headline is
+a widget.</h1>
+  </div>
+  <div class="hero-panels">
+    <div class="panel text-panel" data-panel="text" role="group" aria-label="Text">
+  <div class="panel-head"><h2>Text</h2><button type="button" class="panel-reset" data-reset hidden>Reset</button></div>
+  <button type="button" class="panel-row" aria-expanded="true" aria-controls="hero-font"><span>Font</span><output data-value="font">Rounded</output></button>
+  <div class="panel-body font-grid" id="hero-font">
+    <button type="button" class="font-system" data-font="System" aria-label="System" title="System" aria-pressed="false">A</button><button type="button" class="font-rounded" data-font="Rounded" aria-label="Rounded" title="Rounded" aria-pressed="true">A</button><button type="button" class="font-serif" data-font="Serif" aria-label="Serif" title="Serif" aria-pressed="false">A</button><button type="button" class="font-monospaced" data-font="Monospaced" aria-label="Monospaced" title="Monospaced" aria-pressed="false">A</button><button type="button" class="font-cyberpunk" data-font="Cyberpunk" aria-label="Cyberpunk" title="Cyberpunk" aria-pressed="false">A</button><button type="button" class="font-roundhand" data-font="Roundhand" aria-label="Roundhand" title="Roundhand" aria-pressed="false">A</button><button type="button" class="font-chalkduster" data-font="Chalkduster" aria-label="Chalkduster" title="Chalkduster" aria-pressed="false">A</button><button type="button" class="font-chalkboard" data-font="Chalkboard" aria-label="Chalkboard" title="Chalkboard" aria-pressed="false">A</button><button type="button" class="font-typewriter" data-font="Typewriter" aria-label="Typewriter" title="Typewriter" aria-pressed="false">A</button><button type="button" class="font-copperplate" data-font="Copperplate" aria-label="Copperplate" title="Copperplate" aria-pressed="false">A</button>
+  </div>
+  <button type="button" class="panel-row" aria-expanded="false" aria-controls="hero-size"><span>Size</span><output data-value="size">125%</output></button>
+  <div class="panel-body" id="hero-size" hidden><input type="range" min="50" max="140" step="5" value="125" data-size aria-label="Size, percent"></div>
+  <button type="button" class="panel-row" aria-expanded="false" aria-controls="hero-color"><span>Color</span><i class="dot" data-value="color" style="--dot: #1C1C1E"></i></button>
+  <div class="panel-body dots" id="hero-color" hidden>
+    <button type="button" class="dot" data-color="#FFFFFF" style="--dot: #FFFFFF" aria-label="White" aria-pressed="false"></button><button type="button" class="dot" data-color="#1C1C1E" style="--dot: #1C1C1E" aria-label="Black" aria-pressed="true"></button><button type="button" class="dot" data-color="#FFCC00" style="--dot: #FFCC00" aria-label="Yellow" aria-pressed="false"></button><button type="button" class="dot" data-color="#FF9500" style="--dot: #FF9500" aria-label="Orange" aria-pressed="false"></button><button type="button" class="dot" data-color="#FF2D55" style="--dot: #FF2D55" aria-label="Pink" aria-pressed="false"></button><button type="button" class="dot" data-color="#007AFF" style="--dot: #007AFF" aria-label="Blue" aria-pressed="false"></button><button type="button" class="dot" data-color="#34C759" style="--dot: #34C759" aria-label="Green" aria-pressed="false"></button>
+  </div>
+</div>
+
+    <div class="panel background-panel" data-panel="background" role="group" aria-label="Background" hidden>
+      <div class="panel-head"><h2>Background</h2><button type="button" class="panel-reset" data-reset hidden>Reset</button></div>
+      <div class="dots"><button type="button" class="dot" data-background="#FFFFFF" style="--dot: #FFFFFF" aria-label="White" aria-pressed="false"></button><button type="button" class="dot" data-background="#1C1C1E" style="--dot: #1C1C1E" aria-label="Black" aria-pressed="false"></button><button type="button" class="dot" data-background="#FFCC00" style="--dot: #FFCC00" aria-label="Yellow" aria-pressed="true"></button><button type="button" class="dot" data-background="#FF9500" style="--dot: #FF9500" aria-label="Orange" aria-pressed="false"></button><button type="button" class="dot" data-background="#FF2D55" style="--dot: #FF2D55" aria-label="Pink" aria-pressed="false"></button><button type="button" class="dot" data-background="#007AFF" style="--dot: #007AFF" aria-label="Blue" aria-pressed="false"></button><button type="button" class="dot" data-background="#34C759" style="--dot: #34C759" aria-label="Green" aria-pressed="false"></button></div>
+<div class="dots"><button type="button" class="dot" data-background="linear-gradient(#FB2B7D, #FF5B37)" style="--dot: linear-gradient(#FB2B7D, #FF5B37)" aria-label="Pink to orange" aria-pressed="false"></button><button type="button" class="dot" data-background="linear-gradient(#FFDB4C, #FFCD02)" style="--dot: linear-gradient(#FFDB4C, #FFCD02)" aria-label="Light yellow to yellow" aria-pressed="false"></button><button type="button" class="dot" data-background="linear-gradient(#A4E786, #5AD427)" style="--dot: linear-gradient(#A4E786, #5AD427)" aria-label="Light green to green" aria-pressed="false"></button><button type="button" class="dot" data-background="linear-gradient(#1AD6FD, #1D62F0)" style="--dot: linear-gradient(#1AD6FD, #1D62F0)" aria-label="Light blue to blue" aria-pressed="false"></button><button type="button" class="dot" data-background="linear-gradient(#C644FC, #5856D6)" style="--dot: linear-gradient(#C644FC, #5856D6)" aria-label="Purple to violet" aria-pressed="false"></button><button type="button" class="dot" data-background="linear-gradient(#52EDC7, #5AC8FB)" style="--dot: linear-gradient(#52EDC7, #5AC8FB)" aria-label="Mint to sky blue" aria-pressed="false"></button><button type="button" class="dot" data-background="linear-gradient(#4A4A4A, #2B2B2B)" style="--dot: linear-gradient(#4A4A4A, #2B2B2B)" aria-label="Gray to dark gray" aria-pressed="false"></button></div>
+
+      <button type="button" class="panel-link" data-select="text">Back to Text</button>
+    </div>
+  </div>
+  <div class="hero-copy">
+    <p>Custom Widget makes widgets for your iPhone Home Screen. Tap any part of one to change its words, font, size or color.</p>
+    <a class="cta" href="https://apps.apple.com/app/id1553737228">Get Custom Widget</a>
+  </div>
+  <div class="hero-phone"><div class="phone" role="img" aria-label="An iPhone Home Screen. Its largest widget shows the headline of this page and changes with it.">
+  <div class="phone-screen">
+    <div class="phone-island"></div>
+    <div class="placed" style="--column: 0; --row: 0">
+      <div class="widget widget--medium headline-widget"><span class="headline" data-mirror>This
+headline is
+a widget.</span></div>
+      <span>Custom Widget</span>
+    </div>
+    <div class="placed" style="--column: 0; --row: 2"><div class="widget widget--2 style-graphite layout-analog "><svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><rect x="49" y="1.5" width="2" height="7" rx="1" transform="rotate(0 50 50)"/><rect x="49" y="1.5" width="2" height="7" rx="1" transform="rotate(30 50 50)" opacity=".4"/><rect x="49" y="1.5" width="2" height="7" rx="1" transform="rotate(60 50 50)" opacity=".4"/><rect x="49" y="1.5" width="2" height="7" rx="1" transform="rotate(90 50 50)"/><rect x="49" y="1.5" width="2" height="7" rx="1" transform="rotate(120 50 50)" opacity=".4"/><rect x="49" y="1.5" width="2" height="7" rx="1" transform="rotate(150 50 50)" opacity=".4"/><rect x="49" y="1.5" width="2" height="7" rx="1" transform="rotate(180 50 50)"/><rect x="49" y="1.5" width="2" height="7" rx="1" transform="rotate(210 50 50)" opacity=".4"/><rect x="49" y="1.5" width="2" height="7" rx="1" transform="rotate(240 50 50)" opacity=".4"/><rect x="49" y="1.5" width="2" height="7" rx="1" transform="rotate(270 50 50)"/><rect x="49" y="1.5" width="2" height="7" rx="1" transform="rotate(300 50 50)" opacity=".4"/><rect x="49" y="1.5" width="2" height="7" rx="1" transform="rotate(330 50 50)" opacity=".4"/><rect x="47.25" y="24" width="5.5" height="26" rx="2.75" transform="rotate(290.5 50 50)"/><rect x="48.25" y="11" width="3.5" height="39" rx="1.75" transform="rotate(246 50 50)"/><circle cx="50" cy="50" r="4" fill="var(--w-accent)"/></svg></div>
+<span>Custom Widget</span></div>
+    <div class="placed" style="--column: 2; --row: 4"><div class="widget widget--2 style-paper-round layout-day "><span class="w-accent w-accent--large">Wednesday</span><span class="w-day">9</span><span class="w-unit">June</span></div>
+<span>Custom Widget</span></div>
+    <div class="app-icon app-icon--white" style="--column: 2; --row: 2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3zM12 10a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7z"/></svg><span>Camera</span></div>
+
+    <div class="app-icon app-icon--ink" style="--column: 3; --row: 2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg><span>Music</span></div>
+
+    <div class="app-icon app-icon--yellow" style="--column: 2; --row: 3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.500 7-12a7 7 0 0 0-14 0c0 5.500 7 12 7 12zM12 6.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5z"/></svg><span>Maps</span></div>
+
+    <div class="app-icon app-icon--white" style="--column: 3; --row: 3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg><span>Messages</span></div>
+
+    <div class="app-icon app-icon--yellow" style="--column: 0; --row: 4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h3"/></svg><span>Notes</span></div>
+
+    <div class="app-icon app-icon--white" style="--column: 1; --row: 4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/></svg><span>Health</span></div>
+
+    <div class="app-icon app-icon--ink" style="--column: 0; --row: 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v14"/></svg><span>Books</span></div>
+
+    <div class="app-icon app-icon--white" style="--column: 1; --row: 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500L19 19M19 5l-1.500 1.500M6.500 17.500L5 19"/></svg><span>Weather</span></div>
+
+    <div class="phone-dock">
+      <div class="app-icon app-icon--ink" style="--column: ; --row: "><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h4l2 5-2.500 1.500a12 12 0 0 0 5 5L16 12l5 2v4a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/></svg></div>
+
+      <div class="app-icon app-icon--white" style="--column: ; --row: "><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg></div>
+
+      <div class="app-icon app-icon--yellow" style="--column: ; --row: "><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM15.500 8.500l-2 5-5 2 2-5z"/></svg></div>
+
+      <div class="app-icon app-icon--black" style="--column: ; --row: "><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M16 5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM8 15a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg></div>
+
+    </div>
+  </div>
+</div>
+</div>
+</section>
+
+<section class="section" id="editor">
+  <div class="section-head">
+    <h2>Tap a part. <br>Get its tool.</h2>
+    <p>No long settings screen. The editor opens only what the part you touched needs.</p>
+  </div>
+  <div class="steps">
+    <div class="step" data-editor>
+      <div class="step-demo">
+        <div class="widget widget--small style-midnight layout-number"><span class="w-title is-selected" data-text data-single-line contenteditable="true" spellcheck="false" role="textbox" aria-label="Title of the widget">Lisbon</span><span class="w-value">12</span><span class="w-unit">days to go</span></div>
+        <div class="panel text-panel" data-panel="text" role="group" aria-label="Title">
+  <div class="panel-head"><h2>Title</h2><button type="button" class="panel-reset" data-reset hidden>Reset</button></div>
+  <button type="button" class="panel-row" aria-expanded="false" aria-controls="title-font"><span>Font</span><output data-value="font">Rounded</output></button>
+  <div class="panel-body font-grid" id="title-font" hidden>
+    <button type="button" class="font-system" data-font="System" aria-label="System" title="System" aria-pressed="false">A</button><button type="button" class="font-rounded" data-font="Rounded" aria-label="Rounded" title="Rounded" aria-pressed="true">A</button><button type="button" class="font-serif" data-font="Serif" aria-label="Serif" title="Serif" aria-pressed="false">A</button><button type="button" class="font-monospaced" data-font="Monospaced" aria-label="Monospaced" title="Monospaced" aria-pressed="false">A</button><button type="button" class="font-cyberpunk" data-font="Cyberpunk" aria-label="Cyberpunk" title="Cyberpunk" aria-pressed="false">A</button><button type="button" class="font-roundhand" data-font="Roundhand" aria-label="Roundhand" title="Roundhand" aria-pressed="false">A</button><button type="button" class="font-chalkduster" data-font="Chalkduster" aria-label="Chalkduster" title="Chalkduster" aria-pressed="false">A</button><button type="button" class="font-chalkboard" data-font="Chalkboard" aria-label="Chalkboard" title="Chalkboard" aria-pressed="false">A</button><button type="button" class="font-typewriter" data-font="Typewriter" aria-label="Typewriter" title="Typewriter" aria-pressed="false">A</button><button type="button" class="font-copperplate" data-font="Copperplate" aria-label="Copperplate" title="Copperplate" aria-pressed="false">A</button>
+  </div>
+  <button type="button" class="panel-row" aria-expanded="false" aria-controls="title-size"><span>Size</span><output data-value="size">100%</output></button>
+  <div class="panel-body" id="title-size" hidden><input type="range" min="50" max="200" step="5" value="100" data-size aria-label="Size, percent"></div>
+  <button type="button" class="panel-row" aria-expanded="false" aria-controls="title-color"><span>Color</span><i class="dot" data-value="color" style="--dot: #FFFFFF"></i></button>
+  <div class="panel-body dots" id="title-color" hidden>
+    <button type="button" class="dot" data-color="#FFFFFF" style="--dot: #FFFFFF" aria-label="White" aria-pressed="true"></button><button type="button" class="dot" data-color="#1C1C1E" style="--dot: #1C1C1E" aria-label="Black" aria-pressed="false"></button><button type="button" class="dot" data-color="#FFCC00" style="--dot: #FFCC00" aria-label="Yellow" aria-pressed="false"></button><button type="button" class="dot" data-color="#FF9500" style="--dot: #FF9500" aria-label="Orange" aria-pressed="false"></button><button type="button" class="dot" data-color="#FF2D55" style="--dot: #FF2D55" aria-label="Pink" aria-pressed="false"></button><button type="button" class="dot" data-color="#007AFF" style="--dot: #007AFF" aria-label="Blue" aria-pressed="false"></button><button type="button" class="dot" data-color="#34C759" style="--dot: #34C759" aria-label="Green" aria-pressed="false"></button>
+  </div>
+</div>
+
+      </div>
+      <div class="step-copy"><h3>Type on the title</h3><p>The words change on the widget itself.</p></div>
+    </div>
+    <div class="step" data-days>
+      <div class="step-demo">
+        <div class="widget widget--small style-midnight layout-number"><span class="w-title">Lisbon</span><span class="w-value is-selected" data-days-number>12</span><span class="w-unit" data-days-unit>days to go</span></div>
+        <div class="panel" role="group" aria-label="Number">
+          <div class="panel-head"><h2>Number</h2></div>
+          <div class="panel-row panel-row--plain"><span>Count To</span><output class="pill" data-days-date>Jun 21, 2027</output></div>
+          <div class="ruler" data-ruler>
+            <div class="ruler-days"><i class="is-month">Jun</i><i></i><i></i><i></i><i></i><i class="is-sunday">6</i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-sunday">13</i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-sunday">20</i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-sunday">27</i><i></i><i></i><i></i><i class="is-month">Jul</i><i></i><i></i><i class="is-sunday">4</i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-sunday">11</i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-sunday">18</i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-sunday">25</i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-month">Aug</i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-sunday">8</i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-sunday">15</i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-sunday">22</i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-sunday">29</i><i></i></div>
+            <input type="range" min="1" max="60" value="12" aria-label="Days to go">
+          </div>
+          <div class="panel-row panel-row--plain"><span>Counting</span><span class="panel-value">Days</span></div>
+        </div>
+      </div>
+      <div class="step-copy"><h3>Slide to the day</h3><p>Drag the ruler. The number follows.</p></div>
+    </div>
+    <div class="step" data-drop>
+      <div class="step-demo">
+        <div class="widget widget--small style-tangerine layout-number is-selected" data-drop-part="background"><span class="w-title" data-drop-part="text">Lisbon</span><span class="w-value" data-drop-part="text">12</span><span class="w-unit" data-drop-part="text">days to go</span></div>
+        <div class="panel" role="group" aria-label="Background">
+          <div class="panel-head"><h2>Background</h2></div>
+          <div class="dots"><button type="button" class="dot" data-background="#FFFFFF" style="--dot: #FFFFFF" aria-label="White" aria-pressed="false"></button><button type="button" class="dot" data-background="#1C1C1E" style="--dot: #1C1C1E" aria-label="Black" aria-pressed="false"></button><button type="button" class="dot" data-background="#FFCC00" style="--dot: #FFCC00" aria-label="Yellow" aria-pressed="false"></button><button type="button" class="dot" data-background="#FF9500" style="--dot: #FF9500" aria-label="Orange" aria-pressed="false"></button><button type="button" class="dot" data-background="#FF2D55" style="--dot: #FF2D55" aria-label="Pink" aria-pressed="false"></button><button type="button" class="dot" data-background="#007AFF" style="--dot: #007AFF" aria-label="Blue" aria-pressed="false"></button><button type="button" class="dot" data-background="#34C759" style="--dot: #34C759" aria-label="Green" aria-pressed="false"></button></div>
+<div class="dots"><button type="button" class="dot" data-background="linear-gradient(#FB2B7D, #FF5B37)" style="--dot: linear-gradient(#FB2B7D, #FF5B37)" aria-label="Pink to orange" aria-pressed="false"></button><button type="button" class="dot" data-background="linear-gradient(#FFDB4C, #FFCD02)" style="--dot: linear-gradient(#FFDB4C, #FFCD02)" aria-label="Light yellow to yellow" aria-pressed="false"></button><button type="button" class="dot" data-background="linear-gradient(#A4E786, #5AD427)" style="--dot: linear-gradient(#A4E786, #5AD427)" aria-label="Light green to green" aria-pressed="false"></button><button type="button" class="dot" data-background="linear-gradient(#1AD6FD, #1D62F0)" style="--dot: linear-gradient(#1AD6FD, #1D62F0)" aria-label="Light blue to blue" aria-pressed="false"></button><button type="button" class="dot" data-background="linear-gradient(#C644FC, #5856D6)" style="--dot: linear-gradient(#C644FC, #5856D6)" aria-label="Purple to violet" aria-pressed="false"></button><button type="button" class="dot" data-background="linear-gradient(#52EDC7, #5AC8FB)" style="--dot: linear-gradient(#52EDC7, #5AC8FB)" aria-label="Mint to sky blue" aria-pressed="false"></button><button type="button" class="dot" data-background="linear-gradient(#4A4A4A, #2B2B2B)" style="--dot: linear-gradient(#4A4A4A, #2B2B2B)" aria-label="Gray to dark gray" aria-pressed="false"></button></div>
+
+          <p class="panel-note">Drag a color onto any part of the widget.</p>
+        </div>
+      </div>
+      <div class="step-copy"><h3>Drop a color</h3><p>Onto the background, or onto any other part.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--gray sizes">
+  <div class="sizes-copy">
+    <h2>One widget. <br>Three sizes.</h2>
+    <p>Choose the size on the Home Screen, and change it there on iOS 18 or later. The widget keeps its content.</p>
+  </div>
+  <div class="widget widget--4 style-forest layout-number "><span class="w-title">Lisbon</span><span class="w-value">12</span><span class="w-unit">days to go</span></div>
+
+  <div class="widget widget--medium style-forest layout-details "><span class="w-column"><span class="w-title">Lisbon</span><span class="w-value">12</span><span class="w-unit">days to go</span></span>
+  <span class="w-column w-column--end"><span class="w-line"></span><span class="w-small">Mon, Jun 21</span><span class="w-small w-dim">Window seat</span></span></div>
+
+  <div class="widget widget--large style-forest layout-month "><span class="w-row"><span class="w-title">Lisbon</span><span class="w-small w-dim">Mon, Jun 21</span></span>
+  <span class="w-row w-row--start"><span class="w-value">12</span><span class="w-unit">days to go</span></span><span class="month"><i class="month-name">S</i><i class="month-name">M</i><i class="month-name">T</i><i class="month-name">W</i><i class="month-name">T</i><i class="month-name">F</i><i class="month-name">S</i><i></i><i></i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i><b class="is-today">9</b></i><i>10</i><i>11</i><i>12</i><i>13</i><i>14</i><i>15</i><i>16</i><i>17</i><i>18</i><i>19</i><i>20</i><i><b class="is-goal">21</b></i><i>22</i><i>23</i><i>24</i><i>25</i><i>26</i><i>27</i><i>28</i><i>29</i><i>30</i></span>
+</div>
+
+</section>
+
+<section class="section" id="kinds">
+  <div class="section-head">
+    <h2>Start close. <br>Finish yours.</h2>
+    <p>Six kinds of widget, each with ready looks. Pick one that is close to what you want.</p>
+  </div>
+  <div class="kinds">
+    <div class="kind"><div class="widget widget--4 style-paper layout-centered "><span class="w-value">24</span><span class="w-unit">days to go</span><span class="w-name">Birthday</span></div>
+<div class="widget widget--3 style-tangerine layout-progress "><span class="w-title">Launch</span><span class="w-percent">50%</span><span class="w-bar"></span></div>
+<h3>Countdown</h3></div>
+    <div class="kind"><div class="widget widget--2 style-dusk layout-digital "><span class="w-accent">Wed, Jun 9</span><span class="w-time">9:41</span></div>
+<div class="widget widget--2 style-forest layout-world "><span class="w-row"><span class="w-city">London</span><span class="w-zone">9:41</span></span><span class="w-line"></span><span class="w-row"><span class="w-city">New York</span><span class="w-zone">4:41</span></span></div>
+<h3>Clock</h3></div>
+    <div class="kind"><div class="widget widget--2 style-graphite layout-month "><span class="w-accent">June</span><span class="month"><i class="month-name">S</i><i class="month-name">M</i><i class="month-name">T</i><i class="month-name">W</i><i class="month-name">T</i><i class="month-name">F</i><i class="month-name">S</i><i></i><i></i><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i><b class="is-today">9</b></i><i>10</i><i>11</i><i>12</i><i>13</i><i>14</i><i>15</i><i>16</i><i>17</i><i>18</i><i>19</i><i>20</i><i>21</i><i>22</i><i>23</i><i>24</i><i>25</i><i>26</i><i>27</i><i>28</i><i>29</i><i>30</i></span>
+</div>
+<div class="widget widget--2 style-sunset layout-day "><span class="w-accent w-accent--large">Wednesday</span><span class="w-day">9</span><span class="w-unit">June</span></div>
+<h3>Date</h3></div>
+    <div class="kind"><div class="widget widget--2 style-graphite layout-photo "><svg class="w-photo" viewBox="0 0 200 200" aria-hidden="true"><path fill="#FF8D28" d="M0 0h200v200H0z"/><circle cx="128" cy="84" r="58" fill="#FFB650"/><circle cx="128" cy="84" r="30" fill="#FFE27A"/><path d="M0 124L52 88l44 34 34-22 70 40v60H0z" fill="#B3261E"/><path d="M0 150q60-24 112-2t88-4v56H0z" fill="#5B2A86"/></svg></div>
+<div class="widget widget--3 style-postcard layout-photo "><svg class="w-photo" viewBox="0 0 200 200" aria-hidden="true"><path fill="#FF8D28" d="M0 0h200v200H0z"/><circle cx="128" cy="84" r="58" fill="#FFB650"/><circle cx="128" cy="84" r="30" fill="#FFE27A"/><path d="M0 124L52 88l44 34 34-22 70 40v60H0z" fill="#B3261E"/><path d="M0 150q60-24 112-2t88-4v56H0z" fill="#5B2A86"/></svg><span class="w-caption">Summer</span></div>
+<h3>Photo</h3></div>
+    <div class="kind"><div class="widget widget--3 style-note layout-note "><span class="w-note">Water the plants</span></div>
+<div class="widget widget--3 style-sunset layout-text "><span class="w-text">Make it yours.</span></div>
+<h3>Text</h3></div>
+    <div class="kind"><div class="widget widget--2 style-tangerine layout-blank "></div>
+<div class="widget widget--2 style-dusk layout-blank "></div>
+<h3>Blank</h3></div>
+  </div>
+</section>
+
+<section class="section end" id="moloko">
+  <div class="end-block">
+    <div class="end-main"><h2>Now change <br>this one.</h2><a class="cta cta--large" href="https://apps.apple.com/app/id1553737228">Get Custom Widget</a></div>
+    <div class="end-moloko">
+      <div class="end-icons"><img src="assets/custom-widget-icon.png" alt="Custom Widget icon" width="132" height="132"><img src="assets/moloko-icon.png" alt="moloko icon" width="132" height="132"></div>
+      <h3>Icons to match? That is moloko.</h3>
+      <p>Both apps use the same colors, so your icons and widgets look like one set.</p>
+      <a class="cta" href="https://apps.apple.com/app/id1662361696">Get moloko</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <span>Custom Widget for iPhone. Requires iOS 17 or later.</span>
+  <span><a href="https://molokoapp.com/widgets/privacy/">Privacy</a><a href="mailto:mail@aplekhanov.com">Contact</a></span>
+</footer>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{%- comment -%} June 2027 starts on a Tuesday. The 9th is "today". goal: the day with a ring. {%- endcomment -%}
+<span class="month">
+{%- assign names = "S,M,T,W,T,F,S" | split: "," -%}
+{%- for name in names %}<i class="month-name">{{ name }}</i>{% endfor -%}
+<i></i><i></i>
+{%- for day in (1..30) -%}
+<i>{% if day == 9 %}<b class="is-today">{{ day }}</b>{% elsif day == include.goal %}<b class="is-goal">{{ day }}</b>{% else %}{{ day }}{% endif %}</i>
+{%- endfor -%}
+</span>

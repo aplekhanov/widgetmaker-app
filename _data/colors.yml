@@ -1,0 +1,17 @@
+# Quick colors of the app's editor.
+solid:
+  - { name: White, value: "#FFFFFF" }
+  - { name: Black, value: "#1C1C1E" }
+  - { name: Yellow, value: "#FFCC00" }
+  - { name: Orange, value: "#FF9500" }
+  - { name: Pink, value: "#FF2D55" }
+  - { name: Blue, value: "#007AFF" }
+  - { name: Green, value: "#34C759" }
+gradients:
+  - { name: Pink to orange, value: "#FB2B7D, #FF5B37" }
+  - { name: Light yellow to yellow, value: "#FFDB4C, #FFCD02" }
+  - { name: Light green to green, value: "#A4E786, #5AD427" }
+  - { name: Light blue to blue, value: "#1AD6FD, #1D62F0" }
+  - { name: Purple to violet, value: "#C644FC, #5856D6" }
+  - { name: Mint to sky blue, value: "#52EDC7, #5AC8FB" }
+  - { name: Gray to dark gray, value: "#4A4A4A, #2B2B2B" }

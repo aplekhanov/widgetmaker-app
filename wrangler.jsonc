@@ -1,0 +1,11 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "widgetmaker",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": false,
+  "routes": [{ "pattern": "widgetmaker.aplekhanov.com", "custom_domain": true }],
+  // Static site only. build-public.sh makes this folder from the Jekyll sources.
+  "assets": {
+    "directory": "./public"
+  }
+}

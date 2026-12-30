@@ -1,0 +1,27 @@
+<div class="phone" role="img" aria-label="An iPhone Home Screen. Its largest widget shows the headline of this page and changes with it.">
+  <div class="phone-screen">
+    <div class="phone-island"></div>
+    <div class="placed" style="--column: 0; --row: 0">
+      <div class="widget widget--medium headline-widget"><span class="headline" data-mirror>This
+headline is
+a widget.</span></div>
+      <span>{{ include.app }}</span>
+    </div>
+    <div class="placed" style="--column: 0; --row: 2">{% include landing/widget.html layout="analog" style="graphite" %}<span>{{ include.app }}</span></div>
+    <div class="placed" style="--column: 2; --row: 4">{% include landing/widget.html layout="day" style="paper-round" %}<span>{{ include.app }}</span></div>
+    {% include landing/app-icon.html name="camera" color="white" column=2 row=2 %}
+    {% include landing/app-icon.html name="music" color="ink" column=3 row=2 %}
+    {% include landing/app-icon.html name="maps" color="yellow" column=2 row=3 %}
+    {% include landing/app-icon.html name="messages" color="white" column=3 row=3 %}
+    {% include landing/app-icon.html name="notes" color="yellow" column=0 row=4 %}
+    {% include landing/app-icon.html name="health" color="white" column=1 row=4 %}
+    {% include landing/app-icon.html name="books" color="ink" column=0 row=5 %}
+    {% include landing/app-icon.html name="weather" color="white" column=1 row=5 %}
+    <div class="phone-dock">
+      {% include landing/app-icon.html name="phone" color="ink" dock=true %}
+      {% include landing/app-icon.html name="mail" color="white" dock=true %}
+      {% include landing/app-icon.html name="browser" color="yellow" dock=true %}
+      {% include landing/app-icon.html name="settings" color="black" dock=true %}
+    </div>
+  </div>
+</div>
