@@ -19,7 +19,7 @@ enable_smart_app_banner                   : true                                
 
 
 # Landing page on Cloudflare
-landing_url                               : https://customwidget.aplekhanov.com
+landing_url                               : https://widgetmaker.aplekhanov.com
 landing_privacy_url                       : https://molokoapp.com/widgets/privacy/
 moloko_app_id                             : 1662361696
 
