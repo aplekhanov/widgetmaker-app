@@ -217,6 +217,8 @@ input[type="range"] { width: 100%; height: 44px; margin: 0; accent-color: var(--
 .end-block { display: flex; justify-content: space-between; gap: 40px; min-height: calc(560 * var(--s)); padding: calc(60 * var(--s)) calc(64 * var(--s)); border-radius: calc(97 * var(--s)); background: var(--yellow); }
 .end-main { flex: none; max-width: 100%; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 40px; }
 .end-moloko { width: 400px; max-width: 100%; flex: 0 1 auto; display: flex; flex-direction: column; gap: 20px; }
+.end-moloko .cta { align-self: flex-start; margin-top: 8px; background: #fff; color: var(--ink); }
+.end-moloko .cta:hover { background: var(--gray); }
 .end-icons { display: flex; gap: 20px; margin-bottom: 12px; }
 .section .end-moloko p { color: var(--ink); font-size: 21px; }
 .site-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 28px; padding: 28px calc(var(--margin) + 24px) 40px; font-weight: 500; font-size: 16px; color: #5C5C60; }

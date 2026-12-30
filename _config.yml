@@ -18,6 +18,12 @@ enable_smart_app_banner                   : true                                
 
 
 
+# Landing page on Cloudflare
+landing_url                               : https://customwidget.aplekhanov.com
+landing_privacy_url                       : https://molokoapp.com/widgets/privacy/
+moloko_app_id                             : 1662361696
+
+
 # Information About Yourself
 your_name                                 : Alexey Plekhanov                              
 your_link                                 : https://apps.apple.com/us/developer/alexey-plekhanov/id543015684                  
@@ -98,6 +104,9 @@ exclude:
   - LICENSE
   - README.md
   - CNAME
+  - build-public.sh
+  - public
+  - wrangler.jsonc
 
 collections:
   pages:

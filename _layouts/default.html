@@ -12,7 +12,10 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="{{ app }}">
   <meta property="og:description" content="Make widgets for your iPhone Home Screen. Tap any part to change it.">
-  {% if site.url %}<meta property="og:image" content="{{ '/assets/social.png' | absolute_url }}">{% endif %}
+  <meta property="og:url" content="{{ site.landing_url }}/">
+  <meta property="og:image" content="{{ site.landing_url }}/assets/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="{{ site.landing_url }}/">
   {% if site.enable_smart_app_banner %}<meta name="apple-itunes-app" content="app-id={{ site.ios_app_id }}">{% endif %}
   <link rel="icon" href="assets/custom-widget-icon.png">
   <link rel="preload" href="assets/fonts/sn-pro.woff2" as="font" type="font/woff2" crossorigin>
@@ -22,7 +25,7 @@
 <body>
 <header class="site-header">
   <a class="logo" href="#top"><img src="assets/custom-widget-icon.png" alt="" width="44" height="44">{{ app }}</a>
-  <nav><a href="#editor">Editor</a><a href="#kinds">Widgets</a><a href="#moloko">Moloko</a></nav>
+  <nav><a href="#editor">Editor</a><a href="#kinds">Widgets</a><a href="#moloko">moloko</a></nav>
   <a class="cta cta--small" href="{{ store }}">Get<span> {{ app }}</span></a>
 </header>
 
@@ -126,9 +129,10 @@ a widget.</h1>
   <div class="end-block">
     <div class="end-main"><h2>Now change <br>this one.</h2><a class="cta cta--large" href="{{ store }}">Get {{ app }}</a></div>
     <div class="end-moloko">
-      <div class="end-icons"><img src="assets/custom-widget-icon.png" alt="{{ app }} icon" width="132" height="132"><img src="assets/moloko-icon.png" alt="Moloko icon" width="132" height="132"></div>
-      <h3>Icons to match? That is Moloko.</h3>
+      <div class="end-icons"><img src="assets/custom-widget-icon.png" alt="{{ app }} icon" width="132" height="132"><img src="assets/moloko-icon.png" alt="moloko icon" width="132" height="132"></div>
+      <h3>Icons to match? That is moloko.</h3>
       <p>Both apps use the same colors, so your icons and widgets look like one set.</p>
+      <a class="cta" href="https://apps.apple.com/app/id{{ site.moloko_app_id }}">Get moloko</a>
     </div>
   </div>
 </section>
@@ -136,7 +140,7 @@ a widget.</h1>
 
 <footer class="site-footer">
   <span>{{ app }} for iPhone. Requires iOS 17 or later.</span>
-  <span><a href="privacypolicy/">Privacy</a><a href="mailto:{{ site.email_address }}">Contact</a></span>
+  <span><a href="{{ site.landing_privacy_url }}">Privacy</a><a href="mailto:{{ site.email_address }}">Contact</a></span>
 </footer>
 </body>
 </html>
